@@ -1,5 +1,8 @@
 import http, { IncomingMessage, Server, ServerResponse } from 'http'
 import path from 'path';
+import myConfig from './config';
+
+
 const server:Server = http.createServer((req:IncomingMessage, res:ServerResponse)=>{
     console.log("Server is running...");
     if(req.url == '/' && req.method=='GET'){
@@ -11,7 +14,7 @@ const server:Server = http.createServer((req:IncomingMessage, res:ServerResponse
     }
 }) 
 
-server.listen(5000, ()=>{
-    console.log(`server is running on ${5000}`);
+server.listen(myConfig.port, ()=>{
+    console.log(`server is running on ${myConfig.port}`);
     
 })
